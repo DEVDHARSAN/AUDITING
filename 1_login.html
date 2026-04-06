@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Login — CourierAudit Pro | Your Company</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --blue:#2563eb;--green:#10b981;--yellow:#f59e0b;--red:#ef4444;--purple:#8b5cf6;
+  --bg:#07090f;--bg2:#0d1120;--card:#111827;--border:#1e2a45;
+  --text:#e8eaf0;--text2:#8892a4;--text3:#4a5570;
+}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+
+/* BACKGROUND GRID */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(37,99,235,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(37,99,235,.04) 1px,transparent 1px);
+  background-size:48px 48px;
+  pointer-events:none;
+}
+
+/* GLOW ORBS */
+.orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;animation:drift 12s ease-in-out infinite;}
+.orb1{width:500px;height:500px;background:rgba(37,99,235,.12);top:-100px;left:-100px;animation-delay:0s;}
+.orb2{width:400px;height:400px;background:rgba(139,92,246,.1);bottom:-100px;right:-100px;animation-delay:-6s;}
+.orb3{width:300px;height:300px;background:rgba(16,185,129,.07);top:50%;right:20%;animation-delay:-3s;}
+@keyframes drift{0%,100%{transform:translate(0,0);}50%{transform:translate(30px,20px);}}
+
+/* CARD */
+.login-wrap{
+  position:relative;z-index:10;
+  width:100%;max-width:440px;
+  padding:20px;
+  animation:fadeUp .7s ease both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+
+.login-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:40px 36px;
+  box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(37,99,235,.08);
+}
+
+/* LOGO */
+.logo-area{text-align:center;margin-bottom:32px;}
+.logo-box{
+  width:64px;height:64px;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;
+  margin:0 auto 16px;
+  box-shadow:0 8px 32px rgba(37,99,235,.4);
+}
+.logo-area h1{
+  font-family:'Syne',sans-serif;
+  font-size:22px;font-weight:800;
+  background:linear-gradient(135deg,#fff,var(--text2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:6px;
+}
+.logo-area p{font-size:13px;color:var(--text3);}
+
+/* BADGE */
+.secure-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(16,185,129,.1);
+  border:1px solid rgba(16,185,129,.2);
+  color:var(--green);
+  font-size:11px;font-weight:600;
+  padding:4px 12px;border-radius:20px;
+  margin-bottom:28px;
+  letter-spacing:.5px;
+}
+
+/* FORM */
+.form-label{font-size:12px;font-weight:600;color:var(--text2);letter-spacing:.5px;text-transform:uppercase;margin-bottom:7px;display:block;}
+.form-group{margin-bottom:18px;}
+.input-wrap{position:relative;}
+.input-wrap .icon{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  font-size:16px;opacity:.5;
+}
+.form-input{
+  width:100%;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 14px 12px 42px;
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;color:var(--text);
+  outline:none;transition:all .2s;
+}
+.form-input:focus{border-color:var(--blue);background:rgba(37,99,235,.06);box-shadow:0 0 0 3px rgba(37,99,235,.1);}
+.form-input::placeholder{color:var(--text3);}
+
+.toggle-pass{
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  background:none;border:none;color:var(--text3);cursor:pointer;font-size:16px;
+  transition:color .2s;
+}
+.toggle-pass:hover{color:var(--text2);}
+
+/* BTN */
+.btn-login{
+  width:100%;padding:14px;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  border:none;border-radius:10px;
+  color:#fff;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;
+  cursor:pointer;letter-spacing:.5px;
+  transition:all .2s;margin-top:6px;
+  position:relative;overflow:hidden;
+}
+.btn-login::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--purple),var(--blue));
+  opacity:0;transition:opacity .3s;
+}
+.btn-login:hover::after{opacity:1;}
+.btn-login span{position:relative;z-index:1;}
+.btn-login:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(37,99,235,.4);}
+.btn-login:active{transform:translateY(0);}
+
+/* ERROR */
+.error-msg{
+  display:none;
+  background:rgba(239,68,68,.1);
+  border:1px solid rgba(239,68,68,.25);
+  color:#fca5a5;
+  font-size:13px;padding:10px 14px;
+  border-radius:8px;margin-top:12px;
+  animation:shake .3s ease;
+}
+.error-msg.show{display:block;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+
+/* DIVIDER */
+.divider{
+  text-align:center;margin:24px 0 16px;
+  font-size:11px;color:var(--text3);letter-spacing:1px;
+  position:relative;
+}
+.divider::before,.divider::after{
+  content:'';position:absolute;top:50%;width:35%;height:1px;background:var(--border);
+}
+.divider::before{left:0;}.divider::after{right:0;}
+
+/* CREDENTIALS HINT */
+.cred-hint{
+  background:rgba(37,99,235,.07);
+  border:1px solid rgba(37,99,235,.15);
+  border-radius:10px;padding:12px 16px;
+  font-size:12px;color:var(--text2);
+  line-height:1.8;
+}
+.cred-hint strong{color:var(--blue);}
+
+/* FOOTER */
+.login-footer{text-align:center;margin-top:24px;font-size:12px;color:var(--text3);}
+.login-footer a{color:var(--blue);text-decoration:none;}
+.login-footer a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="logo-area">
+      <div class="logo-box">📦</div>
+      <h1>CourierAudit Pro</h1>
+      <p>Courier Service Audit Dashboard</p>
+    </div>
+
+    <div style="text-align:center">
+      <span class="secure-badge">🔒 Secure Access Portal</span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Username</label>
+      <div class="input-wrap">
+        <span class="icon">👤</span>
+        <input class="form-input" type="text" id="username" placeholder="Enter username" autocomplete="username"/>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <div class="input-wrap">
+        <span class="icon">🔑</span>
+        <input class="form-input" type="password" id="password" placeholder="Enter password" autocomplete="current-password"/>
+        <button class="toggle-pass" type="button" onclick="togglePwd()" id="eyeBtn">👁️</button>
+      </div>
+    </div>
+
+    <button class="btn-login" onclick="doLogin()">
+      <span>Sign In →</span>
+    </button>
+    <div class="error-msg" id="errMsg">❌ Invalid credentials. Please try again.</div>
+
+    <div class="divider">DEFAULT CREDENTIALS</div>
+    <div class="cred-hint">
+      Username: <strong>admin</strong><br/>
+      Password: <strong>courier@2025</strong>
+    </div>
+  </div>
+
+  <div class="login-footer">
+    Built by <a href="#">Your Company Name</a> &nbsp;·&nbsp; © 2025 All rights reserved
+  </div>
+</div>
+
+<script>
+  sessionStorage.clear();
+
+  function togglePwd(){
+    const inp = document.getElementById('password');
+    const btn = document.getElementById('eyeBtn');
+    if(inp.type === 'password'){ inp.type = 'text'; btn.textContent = '🙈'; }
+    else { inp.type = 'password'; btn.textContent = '👁️'; }
+  }
+
+  function doLogin(){
+    const u = document.getElementById('username').value.trim();
+    const p = document.getElementById('password').value.trim();
+    const err = document.getElementById('errMsg');
+    if(u === 'admin' && p === 'courier@2025'){
+      sessionStorage.setItem('ca_auth','1');
+      sessionStorage.setItem('ca_user', u);
+      window.location.href = '2_about.html';
+    } else {
+      err.classList.add('show');
+      document.getElementById('password').value = '';
+      setTimeout(()=>err.classList.remove('show'), 3000);
+    }
+  }
+
+  document.addEventListener('keydown', e => { if(e.key === 'Enter') doLogin(); });
+</script>
+</body>
+</html>

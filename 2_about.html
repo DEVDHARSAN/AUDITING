@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>About — CourierAudit Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --blue:#2563eb;--green:#10b981;--yellow:#f59e0b;--red:#ef4444;--purple:#8b5cf6;--cyan:#06b6d4;
+  --bg:#07090f;--bg2:#0d1120;--card:#111827;--card2:#161f35;--border:#1e2a45;
+  --text:#e8eaf0;--text2:#8892a4;--text3:#4a5570;
+}
+*{scrollbar-width:thin;scrollbar-color:var(--border) transparent;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(37,99,235,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.03) 1px,transparent 1px);
+  background-size:48px 48px;pointer-events:none;z-index:0;
+}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(7,9,15,.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:14px 40px;
+  display:flex;align-items:center;gap:16px;
+}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.nav-logo .icon{width:36px;height:36px;background:linear-gradient(135deg,var(--blue),var(--purple));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.nav-logo h2{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;background:linear-gradient(135deg,#fff,var(--text2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.nav-spacer{flex:1;}
+.nav-user{font-size:13px;color:var(--text3);display:flex;align-items:center;gap:8px;}
+.nav-user span{background:var(--card);border:1px solid var(--border);padding:4px 12px;border-radius:20px;color:var(--text2);}
+
+/* HERO */
+.hero{
+  position:relative;z-index:1;
+  text-align:center;
+  padding:72px 40px 56px;
+  max-width:800px;margin:0 auto;
+  animation:fadeUp .6s ease both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(37,99,235,.12);border:1px solid rgba(37,99,235,.25);
+  color:#93c5fd;font-size:12px;font-weight:600;
+  padding:5px 14px;border-radius:20px;margin-bottom:22px;letter-spacing:.5px;
+}
+.hero h1{
+  font-family:'Syne',sans-serif;font-size:46px;font-weight:800;line-height:1.1;
+  margin-bottom:18px;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero p{font-size:17px;color:var(--text2);line-height:1.7;max-width:600px;margin:0 auto 32px;}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+
+/* BUTTONS */
+.btn{padding:13px 28px;border-radius:10px;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;border:none;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;letter-spacing:.3px;}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;box-shadow:0 4px 20px rgba(37,99,235,.35);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(37,99,235,.5);}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text2);}
+.btn-outline:hover{background:var(--card);color:var(--text);}
+
+/* STATS ROW */
+.stats-row{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+  max-width:900px;margin:0 auto 64px;padding:0 40px;
+  position:relative;z-index:1;
+  animation:fadeUp .6s .15s ease both;
+}
+.stat-card{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:22px 20px;text-align:center;transition:transform .2s;
+}
+.stat-card:hover{transform:translateY(-3px);}
+.stat-value{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;margin-bottom:4px;}
+.stat-label{font-size:12px;color:var(--text3);letter-spacing:.5px;}
+
+/* CONTENT */
+.content{max-width:960px;margin:0 auto;padding:0 40px 80px;position:relative;z-index:1;}
+
+.section-block{
+  margin-bottom:48px;
+  animation:fadeUp .6s ease both;
+}
+.section-block:nth-child(1){animation-delay:.1s;}
+.section-block:nth-child(2){animation-delay:.2s;}
+.section-block:nth-child(3){animation-delay:.3s;}
+.section-block:nth-child(4){animation-delay:.4s;}
+
+.section-title{
+  font-family:'Syne',sans-serif;font-size:13px;font-weight:700;
+  text-transform:uppercase;letter-spacing:2px;
+  color:var(--blue);margin-bottom:18px;
+  display:flex;align-items:center;gap:10px;
+}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* ABOUT CARD */
+.about-card{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:32px;
+}
+.about-card h2{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:14px;}
+.about-card p{font-size:14px;color:var(--text2);line-height:1.8;margin-bottom:12px;}
+.about-card p:last-child{margin-bottom:0;}
+
+/* AUDIT SECTIONS TABLE */
+.audit-table{width:100%;border-collapse:collapse;}
+.audit-table th{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);padding:10px 16px;text-align:left;background:var(--card2);border-bottom:1px solid var(--border);}
+.audit-table th:first-child{border-radius:10px 0 0 0;}
+.audit-table th:last-child{border-radius:0 10px 0 0;}
+.audit-table td{padding:13px 16px;font-size:13px;border-bottom:1px solid rgba(30,42,69,.5);color:var(--text2);}
+.audit-table tr:last-child td{border-bottom:none;}
+.audit-table tr:hover td{background:rgba(37,99,235,.04);}
+.audit-table td:first-child{color:var(--text3);font-weight:700;width:50px;}
+.audit-table td:nth-child(2){color:var(--text);font-weight:500;}
+.tag{display:inline-block;padding:2px 10px;border-radius:12px;font-size:11px;font-weight:600;}
+.tag.blue{background:rgba(37,99,235,.15);color:#93c5fd;}
+.tag.green{background:rgba(16,185,129,.15);color:#6ee7b7;}
+.tag.yellow{background:rgba(245,158,11,.15);color:#fcd34d;}
+.tag.red{background:rgba(239,68,68,.15);color:#fca5a5;}
+.tag.purple{background:rgba(139,92,246,.15);color:#c4b5fd;}
+.tag.cyan{background:rgba(6,182,212,.15);color:#67e8f9;}
+
+/* FEATURE GRID */
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.feature-card{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:20px;transition:all .2s;
+}
+.feature-card:hover{transform:translateY(-2px);border-color:rgba(37,99,235,.3);}
+.feature-icon{font-size:24px;margin-bottom:10px;}
+.feature-card h4{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:6px;}
+.feature-card p{font-size:12px;color:var(--text3);line-height:1.6;}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:0;}
+.step{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid rgba(30,42,69,.5);}
+.step:last-child{border-bottom:none;}
+.step-num{
+  width:36px;height:36px;min-width:36px;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:#fff;
+}
+.step-content h4{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:5px;}
+.step-content p{font-size:13px;color:var(--text2);line-height:1.7;}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.contact-card{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:18px 20px;display:flex;align-items:center;gap:14px;
+}
+.contact-icon{font-size:22px;}
+.contact-card h4{font-size:13px;font-weight:600;margin-bottom:2px;}
+.contact-card p{font-size:12px;color:var(--text2);}
+.contact-card a{color:var(--blue);text-decoration:none;font-size:12px;}
+.contact-card a:hover{text-decoration:underline;}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--border);
+  padding:24px 40px;text-align:center;
+  font-size:12px;color:var(--text3);
+  position:relative;z-index:1;
+}
+
+@media(max-width:768px){
+  .hero{padding:48px 20px 36px;}
+  .hero h1{font-size:30px;}
+  .stats-row{grid-template-columns:repeat(2,1fr);padding:0 20px;}
+  .content{padding:0 20px 48px;}
+  .feature-grid{grid-template-columns:1fr 1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  nav{padding:14px 20px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="icon">📦</div>
+    <h2>CourierAudit Pro</h2>
+  </div>
+  <div class="nav-spacer"></div>
+  <div class="nav-user">
+    Logged in as <span id="navUser">admin</span>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">📋 Audit Intelligence Platform v1.0</div>
+  <h1>Courier Service<br/><em>Audit Dashboard</em></h1>
+  <p>A comprehensive IT audit and analytics visualization tool for courier and delivery service operations — tracking performance, security, billing, risk, and compliance in one place.</p>
+  <div class="hero-actions">
+    <a href="3_dashboard.html" class="btn btn-primary">🚀 Enter Dashboard</a>
+    <a href="1_login.html" onclick="sessionStorage.clear()" class="btn btn-outline">← Logout</a>
+  </div>
+</div>
+
+<div class="stats-row">
+  <div class="stat-card">
+    <div class="stat-value" style="color:var(--blue)">6</div>
+    <div class="stat-label">Audit Sections</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value" style="color:var(--green)">30</div>
+    <div class="stat-label">Audit Questions</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value" style="color:var(--yellow)">30</div>
+    <div class="stat-label">Charts Generated</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value" style="color:var(--purple)">4</div>
+    <div class="stat-label">KPI Indicators</div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- ABOUT -->
+  <div class="section-block">
+    <div class="section-title">About This Project</div>
+    <div class="about-card">
+      <h2>📦 CourierAudit Pro — Courier Service Audit Dashboard</h2>
+      <p>CourierAudit Pro is a front-end audit visualization dashboard designed specifically for courier and delivery service companies. It allows audit teams to enter survey data collected from operational staff and generate dynamic, interactive charts across 6 critical audit dimensions.</p>
+      <p>The tool requires no server, no database, and no installation. It runs entirely in your browser using HTML, CSS, JavaScript, and Chart.js. Survey data entered is session-only and resets on page reload — ensuring privacy and simplicity.</p>
+      <p>This dashboard was built to support internal IT and operations audits, helping management teams identify gaps in tracking, security, delivery performance, billing, documentation, and risk management — all visualized in a professional, presentation-ready format.</p>
+    </div>
+  </div>
+
+  <!-- AUDIT SECTIONS -->
+  <div class="section-block">
+    <div class="section-title">Audit Sections</div>
+    <div class="about-card" style="padding:0;overflow:hidden;">
+      <table class="audit-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Section Name</th>
+            <th>Questions</th>
+            <th>Charts</th>
+            <th>Focus Area</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Shipment Tracking & Operations</td><td>5</td><td>5</td><td><span class="tag blue">Operations</span></td></tr>
+          <tr><td>2</td><td>Data Security & System Control</td><td>5</td><td>5</td><td><span class="tag red">Security</span></td></tr>
+          <tr><td>3</td><td>Delivery Performance</td><td>5</td><td>5</td><td><span class="tag green">Performance</span></td></tr>
+          <tr><td>4</td><td>Billing & Payment System</td><td>5</td><td>5</td><td><span class="tag yellow">Finance</span></td></tr>
+          <tr><td>5</td><td>Records & Documentation</td><td>5</td><td>5</td><td><span class="tag cyan">Compliance</span></td></tr>
+          <tr><td>6</td><td>Risk & Issue Management</td><td>5</td><td>5</td><td><span class="tag purple">Risk</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="section-block">
+    <div class="section-title">Key Features</div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔐</div>
+        <h4>Secure Login</h4>
+        <p>Session-based authentication. Access is protected and cleared automatically on logout.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h4>30 Dynamic Charts</h4>
+        <p>Pie and Bar charts auto-generated from your entered survey data across all 6 sections.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h4>KPI Summary Cards</h4>
+        <p>4 live indicators: Total Responses, Delivery Efficiency, Billing Accuracy, and Risk Level.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌙</div>
+        <h4>Dark / Light Mode</h4>
+        <p>Toggle between professional dark and clean light themes from any page.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h4>Fully Responsive</h4>
+        <p>Works on desktop, tablet, and mobile. Sidebar collapses on small screens.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💾</div>
+        <h4>Export JSON</h4>
+        <p>Download your entered survey data as a structured JSON file for backup or sharing.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW TO USE -->
+  <div class="section-block">
+    <div class="section-title">How to Use</div>
+    <div class="about-card" style="padding:24px 32px;">
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Login</h4>
+            <p>Open <code>1_login.html</code> in your browser. Enter username <strong>admin</strong> and password <strong>courier@2025</strong> to authenticate.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Review This Page</h4>
+            <p>Read about the project, audit sections, and features. When ready, click <strong>Enter Dashboard</strong>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Enter Survey Data</h4>
+            <p>Click <strong>✏️ Enter Data</strong> in the dashboard header. A modal opens with all 30 questions across 6 sections. Enter the number of respondents per option, then click <strong>Generate Dashboard</strong>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h4>Explore Charts</h4>
+            <p>All 30 charts render instantly. Use the sidebar navigation to jump between sections. Hover over charts for detailed tooltips and percentages.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <h4>Export Data</h4>
+            <p>Click <strong>Export JSON</strong> in the sidebar to download your entered data as a <code>.json</code> file for records or re-entry later.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILES -->
+  <div class="section-block">
+    <div class="section-title">Files in This Package</div>
+    <div class="about-card" style="padding:0;overflow:hidden;">
+      <table class="audit-table">
+        <thead>
+          <tr><th>File</th><th>Purpose</th><th>Open First?</th></tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="1"><code style="color:var(--cyan)">1_login.html</code></td><td>Login page — authentication portal</td><td><span class="tag green">Yes — Start Here</span></td></tr>
+          <tr><td colspan="1"><code style="color:var(--cyan)">2_about.html</code></td><td>About page — project info, how-to guide</td><td><span class="tag blue">Step 2</span></td></tr>
+          <tr><td colspan="1"><code style="color:var(--cyan)">3_dashboard.html</code></td><td>Main audit dashboard with all charts</td><td><span class="tag blue">Step 3</span></td></tr>
+          <tr><td colspan="1"><code style="color:var(--cyan)">README.md</code></td><td>Quick start guide and overview</td><td><span class="tag yellow">Reference</span></td></tr>
+          <tr><td colspan="1"><code style="color:var(--cyan)">DOCUMENTATION.md</code></td><td>Full technical documentation</td><td><span class="tag yellow">Reference</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TROUBLESHOOTING -->
+  <div class="section-block">
+    <div class="section-title">Troubleshooting</div>
+    <div class="about-card" style="padding:0;overflow:hidden;">
+      <table class="audit-table">
+        <thead><tr><th>Problem</th><th>Solution</th></tr></thead>
+        <tbody>
+          <tr><td>Charts not showing</td><td>Check internet connection — Chart.js loads from CDN</td></tr>
+          <tr><td>Login redirects loop</td><td>Clear browser cache and sessionStorage, reopen <code>1_login.html</code></td></tr>
+          <tr><td>Data lost after refresh</td><td>Expected — data is session-only. Re-enter or use Export JSON to save</td></tr>
+          <tr><td>Fonts look wrong</td><td>Check internet connection for Google Fonts CDN</td></tr>
+          <tr><td>Cannot click Enter Data</td><td>Ensure you opened the file in Chrome, Edge, or Firefox (not IE)</td></tr>
+          <tr><td>All 3 files must be in same folder</td><td>Do not rename or move files individually</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="section-block">
+    <div class="section-title">Contact & Support</div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon">📧</div>
+        <div>
+          <h4>Email</h4>
+          <a href="mailto:info@yourcompany.com">info@yourcompany.com</a><br/>
+          <a href="mailto:support@yourcompany.com">support@yourcompany.com</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <div>
+          <h4>Phone</h4>
+          <p>+91-XXXXXXXXXX</p>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">🌐</div>
+        <div>
+          <h4>Website</h4>
+          <a href="#">https://yourcompany.com</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h4>Location</h4>
+          <p>Your City, Your State, India</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:40px;">
+    <a href="3_dashboard.html" class="btn btn-primary" style="font-size:16px;padding:16px 40px;">
+      🚀 Enter Dashboard →
+    </a>
+  </div>
+
+</div>
+
+<footer>
+  © 2025 CourierAudit Pro &nbsp;·&nbsp; Built for Courier Service Audit Visualization &nbsp;·&nbsp; All rights reserved
+</footer>
+
+<script>
+  // Auth guard
+  if(!sessionStorage.getItem('ca_auth')){
+    window.location.href = '1_login.html';
+  }
+  const user = sessionStorage.getItem('ca_user') || 'admin';
+  document.getElementById('navUser').textContent = user;
+</script>
+</body>
+</html>

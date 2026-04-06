@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dashboard — CourierAudit Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --blue: #2563eb;
+  --green: #10b981;
+  --yellow: #f59e0b;
+  --red: #ef4444;
+  --purple: #8b5cf6;
+  --cyan: #06b6d4;
+}
+[data-theme="dark"] {
+  --bg: #0a0d14;
+  --bg2: #111520;
+  --bg3: #171c2e;
+  --card: #1a2035;
+  --card2: #1f2744;
+  --border: #2a3450;
+  --text: #e8eaf0;
+  --text2: #8892a4;
+  --text3: #5a6478;
+  --sidebar-width: 260px;
+}
+[data-theme="light"] {
+  --bg: #f0f2f8;
+  --bg2: #e8eaf2;
+  --bg3: #dde0ee;
+  --card: #ffffff;
+  --card2: #f5f7ff;
+  --border: #dde1ee;
+  --text: #1a1f35;
+  --text2: #4a5270;
+  --text3: #8892aa;
+  --sidebar-width: 260px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;transition:background .3s,color .3s;}
+
+/* SIDEBAR */
+#sidebar {
+  width: var(--sidebar-width);
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 100;
+  transition: transform .3s;
+  overflow-y: auto;
+}
+.sidebar-logo {
+  padding: 22px 20px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-logo .logo-icon {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; margin-bottom: 10px;
+}
+.sidebar-logo h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px; font-weight: 700;
+  color: var(--text); line-height: 1.3;
+  letter-spacing: .5px;
+}
+.sidebar-logo span {
+  font-size: 11px; color: var(--text3);
+  font-weight: 400;
+}
+.nav-section {
+  padding: 14px 12px 4px;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--text3);
+  text-transform: uppercase;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 16px;
+  margin: 2px 8px;
+  border-radius: 8px;
+  font-size: 13px; font-weight: 500;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all .2s;
+  text-decoration: none;
+}
+.nav-item:hover { background: var(--card); color: var(--text); }
+.nav-item.active { background: linear-gradient(135deg,rgba(37,99,235,.2),rgba(139,92,246,.15)); color: var(--blue); border: 1px solid rgba(37,99,235,.25); }
+.nav-item .nav-icon { font-size: 15px; width: 20px; text-align: center; }
+.nav-item .nav-badge {
+  margin-left: auto;
+  background: var(--blue);
+  color: #fff; font-size: 10px;
+  padding: 1px 6px; border-radius: 10px;
+}
+
+/* MAIN */
+#main {
+  margin-left: var(--sidebar-width);
+  flex: 1;
+  display: flex; flex-direction: column;
+  min-height: 100vh;
+}
+
+/* HEADER */
+header {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 28px;
+  display: flex; align-items: center; gap: 16px;
+  position: sticky; top: 0; z-index: 50;
+}
+header h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px; font-weight: 800;
+  flex: 1;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.header-actions { display: flex; gap: 10px; align-items: center; }
+.btn {
+  padding: 8px 16px; border-radius: 8px;
+  font-size: 13px; font-weight: 600;
+  cursor: pointer; border: none;
+  transition: all .2s; font-family: 'DM Sans',sans-serif;
+}
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text2);
+}
+.btn-outline:hover { background: var(--card); color: var(--text); }
+.theme-toggle {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  cursor: pointer; font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .2s;
+}
+.theme-toggle:hover { background: var(--card2); }
+
+/* CONTENT */
+#content { padding: 24px 28px; flex: 1; }
+
+/* SUMMARY CARDS */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px; margin-bottom: 28px;
+}
+.summary-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  position: relative; overflow: hidden;
+  transition: transform .2s, box-shadow .2s;
+}
+.summary-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+.summary-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.summary-card.blue::before { background: var(--blue); }
+.summary-card.green::before { background: var(--green); }
+.summary-card.yellow::before { background: var(--yellow); }
+.summary-card.red::before { background: var(--red); }
+.summary-card .sc-label { font-size: 11px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.summary-card .sc-value { font-family: 'Syne',sans-serif; font-size: 28px; font-weight: 800; line-height: 1; margin-bottom: 4px; }
+.summary-card.blue .sc-value { color: var(--blue); }
+.summary-card.green .sc-value { color: var(--green); }
+.summary-card.yellow .sc-value { color: var(--yellow); }
+.summary-card.red .sc-value { color: var(--red); }
+.summary-card .sc-sub { font-size: 12px; color: var(--text3); }
+.summary-card .sc-icon { position: absolute; right: 16px; top: 16px; font-size: 28px; opacity: .15; }
+
+/* SECTION */
+.audit-section {
+  margin-bottom: 36px;
+  scroll-margin-top: 80px;
+}
+.section-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.section-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.section-header h2 {
+  font-family: 'Syne',sans-serif;
+  font-size: 16px; font-weight: 700;
+  flex: 1;
+}
+.section-header .section-count {
+  font-size: 12px; color: var(--text3);
+  background: var(--card2);
+  padding: 3px 10px; border-radius: 20px;
+}
+
+/* CHARTS GRID */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.chart-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  transition: transform .2s, box-shadow .2s;
+}
+.chart-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+.chart-card.wide { grid-column: span 2; }
+.chart-title {
+  font-size: 12px; font-weight: 700;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  margin-bottom: 4px;
+}
+.chart-subtitle { font-size: 11px; color: var(--text3); margin-bottom: 14px; }
+.chart-wrap { position: relative; height: 180px; }
+
+/* DATA ENTRY MODAL */
+#modal-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.7);
+  z-index: 200;
+  align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+#modal-overlay.open { display: flex; }
+#modal {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  width: 90%; max-width: 820px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 28px;
+  position: relative;
+}
+#modal h2 {
+  font-family: 'Syne',sans-serif;
+  font-size: 20px; font-weight: 800;
+  margin-bottom: 6px;
+}
+#modal p { font-size: 13px; color: var(--text2); margin-bottom: 22px; }
+.modal-close {
+  position: absolute; top: 20px; right: 20px;
+  width: 32px; height: 32px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 8px; cursor: pointer;
+  font-size: 16px; display: flex; align-items: center; justify-content: center;
+  color: var(--text2); transition: all .2s;
+}
+.modal-close:hover { background: var(--red); color: #fff; border-color: var(--red); }
+.form-section-title {
+  font-family: 'Syne',sans-serif;
+  font-size: 13px; font-weight: 700;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 20px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 12px; color: var(--text2); font-weight: 600; }
+.form-group input {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-family: 'DM Sans',sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  outline: none;
+  transition: border-color .2s;
+}
+.form-group input:focus { border-color: var(--blue); }
+.form-note { font-size: 11px; color: var(--text3); margin-top: 3px; }
+.modal-footer {
+  display: flex; gap: 10px; justify-content: flex-end;
+  margin-top: 24px; padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+/* EMPTY STATE */
+.empty-state {
+  text-align: center; padding: 40px 20px;
+  color: var(--text3);
+}
+.empty-state .es-icon { font-size: 36px; margin-bottom: 10px; }
+.empty-state p { font-size: 13px; }
+
+/* LOADING BAR */
+.progress-bar {
+  width: 100%; height: 6px;
+  background: var(--bg3); border-radius: 3px;
+  margin-top: 8px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; border-radius: 3px;
+  transition: width .8s cubic-bezier(.4,0,.2,1);
+}
+
+/* RESPONSIVE */
+@media(max-width:1100px) { .charts-grid { grid-template-columns: 1fr 1fr; } .chart-card.wide { grid-column: span 1; } }
+@media(max-width:768px) {
+  #sidebar { transform: translateX(-100%); }
+  #sidebar.open { transform: translateX(0); }
+  #main { margin-left: 0; }
+  .summary-grid { grid-template-columns: 1fr 1fr; }
+  .charts-grid { grid-template-columns: 1fr; }
+  header h1 { font-size: 14px; }
+  #content { padding: 16px; }
+}
+@media(max-width:480px) { .summary-grid { grid-template-columns: 1fr; } }
+
+/* TOOLTIP custom */
+.chartjs-tooltip { pointer-events: none; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* HAMBURGER */
+.hamburger { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 8px; width:36px; height:36px; align-items:center; justify-content:center; cursor:pointer; font-size:18px; }
+@media(max-width:768px){ .hamburger { display:flex; } }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">📦</div>
+    <h2>CourierAudit Pro</h2>
+    <span>Analytics Dashboard v2.0</span>
+  </div>
+
+  <div class="nav-section">Overview</div>
+  <a class="nav-item active" href="#overview" onclick="scrollTo('overview')">
+    <span class="nav-icon">🏠</span> Dashboard Home
+  </a>
+
+  <div class="nav-section">Audit Sections</div>
+  <a class="nav-item" href="#section1" onclick="scrollToSection('section1')">
+    <span class="nav-icon">🚚</span> Shipment Tracking
+  </a>
+  <a class="nav-item" href="#section2" onclick="scrollToSection('section2')">
+    <span class="nav-icon">🔐</span> Data Security
+  </a>
+  <a class="nav-item" href="#section3" onclick="scrollToSection('section3')">
+    <span class="nav-icon">⏱️</span> Delivery Performance
+  </a>
+  <a class="nav-item" href="#section4" onclick="scrollToSection('section4')">
+    <span class="nav-icon">💰</span> Billing & Payment
+  </a>
+  <a class="nav-item" href="#section5" onclick="scrollToSection('section5')">
+    <span class="nav-icon">📊</span> Records & Docs
+  </a>
+  <a class="nav-item" href="#section6" onclick="scrollToSection('section6')">
+    <span class="nav-icon">⚠️</span> Risk Management
+  </a>
+
+  <div class="nav-section">Actions</div>
+  <a class="nav-item" onclick="openModal()">
+    <span class="nav-icon">✏️</span> Enter Survey Data
+    <span class="nav-badge">New</span>
+  </a>
+  <a class="nav-item" onclick="exportData()">
+    <span class="nav-icon">💾</span> Export JSON
+  </a>
+  <div class="nav-section">Account</div>
+  <a class="nav-item" href="2_about.html">
+    <span class="nav-icon">ℹ️</span> About Project
+  </a>
+  <a class="nav-item" onclick="doLogout()">
+    <span class="nav-icon">🚪</span> Logout
+  </a>
+</nav>
+
+<!-- MAIN -->
+<div id="main">
+  <header>
+    <button class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+    <h1>Courier Service Audit Dashboard</h1>
+    <div class="header-actions">
+      <button class="btn btn-primary" onclick="openModal()">✏️ Enter Data</button>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <div id="content">
+
+    <!-- SUMMARY CARDS -->
+    <div class="summary-grid" id="overview">
+      <div class="summary-card blue">
+        <div class="sc-icon">📋</div>
+        <div class="sc-label">Total Responses</div>
+        <div class="sc-value" id="sc-total">0</div>
+        <div class="sc-sub">Survey participants</div>
+        <div class="progress-bar"><div class="progress-fill" id="prog-total" style="width:0%;background:var(--blue)"></div></div>
+      </div>
+      <div class="summary-card green">
+        <div class="sc-icon">⚡</div>
+        <div class="sc-label">Delivery Efficiency</div>
+        <div class="sc-value" id="sc-efficiency">—</div>
+        <div class="sc-sub">On-time performance score</div>
+        <div class="progress-bar"><div class="progress-fill" id="prog-efficiency" style="width:0%;background:var(--green)"></div></div>
+      </div>
+      <div class="summary-card yellow">
+        <div class="sc-icon">🧾</div>
+        <div class="sc-label">Billing Accuracy</div>
+        <div class="sc-value" id="sc-billing">—</div>
+        <div class="sc-sub">Error-free billing rate</div>
+        <div class="progress-bar"><div class="progress-fill" id="prog-billing" style="width:0%;background:var(--yellow)"></div></div>
+      </div>
+      <div class="summary-card red">
+        <div class="sc-icon">🛡️</div>
+        <div class="sc-label">Risk Level</div>
+        <div class="sc-value" id="sc-risk">—</div>
+        <div class="sc-sub">Overall operational risk</div>
+        <div class="progress-bar"><div class="progress-fill" id="prog-risk" style="width:0%;background:var(--red)"></div></div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: SHIPMENT TRACKING -->
+    <div class="audit-section" id="section1">
+      <div class="section-header">
+        <div class="section-icon" style="background:rgba(37,99,235,.15)">🚚</div>
+        <h2>Shipment Tracking & Operations</h2>
+        <span class="section-count">5 Metrics</span>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-title">Shipment Tracking Method</div>
+          <div class="chart-subtitle">How shipments are tracked</div>
+          <div class="chart-wrap"><canvas id="c_tracking_method"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Tracking Update Frequency</div>
+          <div class="chart-subtitle">How often tracking is updated</div>
+          <div class="chart-wrap"><canvas id="c_tracking_frequency"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Tracking Accuracy</div>
+          <div class="chart-subtitle">Accuracy level reported</div>
+          <div class="chart-wrap"><canvas id="c_tracking_accuracy"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Customer Tracking Availability</div>
+          <div class="chart-subtitle">Customer access to tracking</div>
+          <div class="chart-wrap"><canvas id="c_customer_tracking"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Unique Tracking ID System</div>
+          <div class="chart-subtitle">ID system usage</div>
+          <div class="chart-wrap"><canvas id="c_tracking_id"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: DATA SECURITY -->
+    <div class="audit-section" id="section2">
+      <div class="section-header">
+        <div class="section-icon" style="background:rgba(139,92,246,.15)">🔐</div>
+        <h2>Data Security & System Control</h2>
+        <span class="section-count">5 Metrics</span>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-title">System Access Control</div>
+          <div class="chart-subtitle">Access control mechanisms</div>
+          <div class="chart-wrap"><canvas id="c_access_control"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Password Management</div>
+          <div class="chart-subtitle">Password policy compliance</div>
+          <div class="chart-wrap"><canvas id="c_password_mgmt"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Data Encryption Level</div>
+          <div class="chart-subtitle">Encryption standard used</div>
+          <div class="chart-wrap"><canvas id="c_encryption"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Data Access Permissions</div>
+          <div class="chart-subtitle">Permission structure</div>
+          <div class="chart-wrap"><canvas id="c_permissions"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Backup System Availability</div>
+          <div class="chart-subtitle">Backup frequency & type</div>
+          <div class="chart-wrap"><canvas id="c_backup"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: DELIVERY PERFORMANCE -->
+    <div class="audit-section" id="section3">
+      <div class="section-header">
+        <div class="section-icon" style="background:rgba(16,185,129,.15)">⏱️</div>
+        <h2>Delivery Performance</h2>
+        <span class="section-count">5 Metrics</span>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card wide">
+          <div class="chart-title">On-Time Delivery Rate</div>
+          <div class="chart-subtitle">Timeliness across delivery categories</div>
+          <div class="chart-wrap"><canvas id="c_ontime"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Delay Recording System</div>
+          <div class="chart-subtitle">How delays are logged</div>
+          <div class="chart-wrap"><canvas id="c_delay_recording"></canvas></div>
+        </div>
+        <div class="chart-card wide">
+          <div class="chart-title">Causes of Delay</div>
+          <div class="chart-subtitle">Primary delay factors</div>
+          <div class="chart-wrap"><canvas id="c_delay_causes"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Route Optimization</div>
+          <div class="chart-subtitle">Route planning methods</div>
+          <div class="chart-wrap"><canvas id="c_route"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Performance Review Frequency</div>
+          <div class="chart-subtitle">Review cycle</div>
+          <div class="chart-wrap"><canvas id="c_perf_review"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4: BILLING -->
+    <div class="audit-section" id="section4">
+      <div class="section-header">
+        <div class="section-icon" style="background:rgba(245,158,11,.15)">💰</div>
+        <h2>Billing & Payment System</h2>
+        <span class="section-count">5 Metrics</span>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-title">Billing Method</div>
+          <div class="chart-subtitle">Invoice generation type</div>
+          <div class="chart-wrap"><canvas id="c_billing_method"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Invoice Generation</div>
+          <div class="chart-subtitle">Invoice process</div>
+          <div class="chart-wrap"><canvas id="c_invoice"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Billing Error Frequency</div>
+          <div class="chart-subtitle">Error occurrence rate</div>
+          <div class="chart-wrap"><canvas id="c_billing_error"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Payment Method</div>
+          <div class="chart-subtitle">Accepted payment types</div>
+          <div class="chart-wrap"><canvas id="c_payment_method"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Payment Tracking System</div>
+          <div class="chart-subtitle">Payment follow-up process</div>
+          <div class="chart-wrap"><canvas id="c_payment_tracking"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 5: RECORDS -->
+    <div class="audit-section" id="section5">
+      <div class="section-header">
+        <div class="section-icon" style="background:rgba(6,182,212,.15)">📊</div>
+        <h2>Records & Documentation</h2>
+        <span class="section-count">5 Metrics</span>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-title">Record Storage Method</div>
+          <div class="chart-subtitle">Storage medium used</div>
+          <div class="chart-wrap"><canvas id="c_record_storage"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Record Update Frequency</div>
+          <div class="chart-subtitle">How often records are updated</div>
+          <div class="chart-wrap"><canvas id="c_record_update"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Record Verification</div>
+          <div class="chart-subtitle">Verification process</div>
+          <div class="chart-wrap"><canvas id="c_record_verify"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Data Duplication Issues</div>
+          <div class="chart-subtitle">Duplicate data frequency</div>
+          <div class="chart-wrap"><canvas id="c_duplication"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Record Archiving</div>
+          <div class="chart-subtitle">Archiving practices</div>
+          <div class="chart-wrap"><canvas id="c_archiving"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 6: RISK -->
+    <div class="audit-section" id="section6">
+      <div class="section-header">
+        <div class="section-icon" style="background:rgba(239,68,68,.15)">⚠️</div>
+        <h2>Risk & Issue Management</h2>
+        <span class="section-count">5 Metrics</span>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-title">Lost Shipment Handling</div>
+          <div class="chart-subtitle">Resolution process</div>
+          <div class="chart-wrap"><canvas id="c_lost_shipment"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Damage Reporting System</div>
+          <div class="chart-subtitle">Damage report methods</div>
+          <div class="chart-wrap"><canvas id="c_damage_report"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Complaint Tracking</div>
+          <div class="chart-subtitle">Complaint management</div>
+          <div class="chart-wrap"><canvas id="c_complaints"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Fraud Monitoring</div>
+          <div class="chart-subtitle">Fraud detection systems</div>
+          <div class="chart-wrap"><canvas id="c_fraud"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Risk Management System</div>
+          <div class="chart-subtitle">Overall risk framework</div>
+          <div class="chart-wrap"><canvas id="c_risk_system"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- DATA ENTRY MODAL -->
+<div id="modal-overlay">
+<div id="modal">
+  <button class="modal-close" onclick="closeModal()">✕</button>
+  <h2>✏️ Enter Survey Data</h2>
+  <p>Input the count for each response option. Charts will update automatically when you click "Generate Dashboard".</p>
+
+  <!-- SECTION 1 -->
+  <div class="form-section-title">🚚 Shipment Tracking & Operations</div>
+  <div class="form-grid">
+    <div class="form-group"><label>Tracking Method — Manual</label><input type="number" id="f_tm_manual" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Tracking Method — Excel</label><input type="number" id="f_tm_excel" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Tracking Method — Software</label><input type="number" id="f_tm_software" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Tracking Method — None</label><input type="number" id="f_tm_none" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Update Frequency — Real-time</label><input type="number" id="f_tf_realtime" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Update Frequency — Daily</label><input type="number" id="f_tf_daily" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Update Frequency — Weekly</label><input type="number" id="f_tf_weekly" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Update Frequency — Manual</label><input type="number" id="f_tf_manual" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Tracking Accuracy — High</label><input type="number" id="f_ta_high" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Tracking Accuracy — Medium</label><input type="number" id="f_ta_medium" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Tracking Accuracy — Low</label><input type="number" id="f_ta_low" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Customer Tracking — Available</label><input type="number" id="f_ct_yes" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Customer Tracking — Not Available</label><input type="number" id="f_ct_no" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Customer Tracking — Partial</label><input type="number" id="f_ct_partial" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Unique ID System — Yes</label><input type="number" id="f_uid_yes" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Unique ID System — No</label><input type="number" id="f_uid_no" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Unique ID System — Partial</label><input type="number" id="f_uid_partial" min="0" placeholder="0"/></div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="form-section-title">🔐 Data Security & System Control</div>
+  <div class="form-grid">
+    <div class="form-group"><label>Access Control — Role-based</label><input type="number" id="f_ac_role" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Access Control — Password Only</label><input type="number" id="f_ac_pass" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Access Control — No Control</label><input type="number" id="f_ac_none" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Password Policy — Strong</label><input type="number" id="f_pm_strong" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Password Policy — Basic</label><input type="number" id="f_pm_basic" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Password Policy — None</label><input type="number" id="f_pm_none" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Encryption — End-to-End</label><input type="number" id="f_enc_e2e" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Encryption — Partial</label><input type="number" id="f_enc_partial" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Encryption — None</label><input type="number" id="f_enc_none" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Data Permissions — Strict</label><input type="number" id="f_dp_strict" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Data Permissions — Moderate</label><input type="number" id="f_dp_moderate" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Data Permissions — Open</label><input type="number" id="f_dp_open" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Backup — Daily</label><input type="number" id="f_bk_daily" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Backup — Weekly</label><input type="number" id="f_bk_weekly" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Backup — No Backup</label><input type="number" id="f_bk_none" min="0" placeholder="0"/></div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="form-section-title">⏱️ Delivery Performance</div>
+  <div class="form-grid">
+    <div class="form-group"><label>On-Time — Above 90%</label><input type="number" id="f_ot_excellent" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>On-Time — 70–90%</label><input type="number" id="f_ot_good" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>On-Time — 50–70%</label><input type="number" id="f_ot_average" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>On-Time — Below 50%</label><input type="number" id="f_ot_poor" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Delay Recording — Digital</label><input type="number" id="f_dr_digital" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Delay Recording — Manual</label><input type="number" id="f_dr_manual" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Delay Recording — None</label><input type="number" id="f_dr_none" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Delay Cause — Traffic</label><input type="number" id="f_dc_traffic" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Delay Cause — Weather</label><input type="number" id="f_dc_weather" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Delay Cause — Manpower</label><input type="number" id="f_dc_manpower" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Delay Cause — System Failure</label><input type="number" id="f_dc_system" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Route Optimization — GPS/AI</label><input type="number" id="f_ro_gps" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Route Optimization — Manual</label><input type="number" id="f_ro_manual" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Route Optimization — None</label><input type="number" id="f_ro_none" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Performance Review — Monthly</label><input type="number" id="f_pr_monthly" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Performance Review — Quarterly</label><input type="number" id="f_pr_quarterly" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Performance Review — Annually</label><input type="number" id="f_pr_annually" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Performance Review — Never</label><input type="number" id="f_pr_never" min="0" placeholder="0"/></div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="form-section-title">💰 Billing & Payment System</div>
+  <div class="form-grid">
+    <div class="form-group"><label>Billing Method — Manual</label><input type="number" id="f_bm_manual" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Billing Method — Automated</label><input type="number" id="f_bm_auto" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Billing Method — Mixed</label><input type="number" id="f_bm_mixed" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Invoice Generation — Instant</label><input type="number" id="f_ig_instant" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Invoice Generation — Delayed</label><input type="number" id="f_ig_delayed" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Invoice Generation — No System</label><input type="number" id="f_ig_none" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Billing Error — Rare</label><input type="number" id="f_be_rare" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Billing Error — Occasional</label><input type="number" id="f_be_occasional" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Billing Error — Frequent</label><input type="number" id="f_be_frequent" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Payment Method — Online</label><input type="number" id="f_pay_online" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Payment Method — Cash</label><input type="number" id="f_pay_cash" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Payment Method — Mixed</label><input type="number" id="f_pay_mixed" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Payment Tracking — Automated</label><input type="number" id="f_pt_auto" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Payment Tracking — Manual</label><input type="number" id="f_pt_manual" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Payment Tracking — None</label><input type="number" id="f_pt_none" min="0" placeholder="0"/></div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="form-section-title">📊 Records & Documentation</div>
+  <div class="form-grid">
+    <div class="form-group"><label>Record Storage — Cloud</label><input type="number" id="f_rs_cloud" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Record Storage — Local Server</label><input type="number" id="f_rs_local" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Record Storage — Paper</label><input type="number" id="f_rs_paper" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Record Update — Real-time</label><input type="number" id="f_ru_realtime" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Record Update — Daily</label><input type="number" id="f_ru_daily" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Record Update — Weekly</label><input type="number" id="f_ru_weekly" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Record Verification — Automated</label><input type="number" id="f_rv_auto" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Record Verification — Manual</label><input type="number" id="f_rv_manual" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Record Verification — None</label><input type="number" id="f_rv_none" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Data Duplication — Rare</label><input type="number" id="f_dd_rare" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Data Duplication — Frequent</label><input type="number" id="f_dd_frequent" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Record Archiving — Yes</label><input type="number" id="f_ra_yes" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Record Archiving — No</label><input type="number" id="f_ra_no" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Record Archiving — Partial</label><input type="number" id="f_ra_partial" min="0" placeholder="0"/></div>
+  </div>
+
+  <!-- SECTION 6 -->
+  <div class="form-section-title">⚠️ Risk & Issue Management</div>
+  <div class="form-grid">
+    <div class="form-group"><label>Lost Shipment — Quick Resolution</label><input type="number" id="f_ls_quick" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Lost Shipment — Delayed Resolution</label><input type="number" id="f_ls_delayed" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Lost Shipment — No Process</label><input type="number" id="f_ls_none" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Damage Report — Digital System</label><input type="number" id="f_dmg_digital" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Damage Report — Manual Form</label><input type="number" id="f_dmg_manual" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Damage Report — No System</label><input type="number" id="f_dmg_none" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Complaint Tracking — CRM Tool</label><input type="number" id="f_comp_crm" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Complaint Tracking — Spreadsheet</label><input type="number" id="f_comp_excel" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Complaint Tracking — None</label><input type="number" id="f_comp_none" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Fraud Monitoring — Active</label><input type="number" id="f_fraud_active" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Fraud Monitoring — Passive</label><input type="number" id="f_fraud_passive" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Fraud Monitoring — None</label><input type="number" id="f_fraud_none" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Risk Mgmt System — Formal</label><input type="number" id="f_rm_formal" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Risk Mgmt System — Informal</label><input type="number" id="f_rm_informal" min="0" placeholder="0"/></div>
+    <div class="form-group"><label>Risk Mgmt System — None</label><input type="number" id="f_rm_none" min="0" placeholder="0"/></div>
+  </div>
+
+  <div class="modal-footer">
+    <button class="btn btn-outline" onclick="loadSampleData()">📥 Load Sample Data</button>
+    <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+    <button class="btn btn-primary" onclick="generateDashboard()">🚀 Generate Dashboard</button>
+  </div>
+</div>
+</div>
+
+<script>
+// ── AUTH GUARD ────────────────────────────────────────────
+if(!sessionStorage.getItem('ca_auth')){
+  window.location.href = '1_login.html';
+}
+function doLogout(){
+  if(confirm('Are you sure you want to logout?')){
+    sessionStorage.clear();
+    window.location.href = '1_login.html';
+  }
+}
+
+// ── THEME ──────────────────────────────────────────────────
+function toggleTheme(){
+  const h = document.documentElement;
+  const isDark = h.getAttribute('data-theme') === 'dark';
+  h.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.querySelector('.theme-toggle').textContent = isDark ? '🌙' : '☀️';
+  regenerateAllCharts();
+}
+
+// ── MODAL ─────────────────────────────────────────────────
+function openModal(){ document.getElementById('modal-overlay').classList.add('open'); }
+function closeModal(){ document.getElementById('modal-overlay').classList.remove('open'); }
+document.getElementById('modal-overlay').addEventListener('click', e => { if(e.target === document.getElementById('modal-overlay')) closeModal(); });
+
+// ── SIDEBAR NAV ───────────────────────────────────────────
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  event.target.closest('.nav-item').classList.add('active');
+}
+
+// ── CHART REGISTRY ────────────────────────────────────────
+const chartRegistry = {};
+
+function getCSS(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+function isDark(){ return document.documentElement.getAttribute('data-theme') === 'dark'; }
+function textColor(){ return isDark() ? '#8892a4' : '#4a5270'; }
+function gridColor(){ return isDark() ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.06)'; }
+
+const PALETTE = ['#2563eb','#10b981','#f59e0b','#ef4444','#8b5cf6','#06b6d4','#f97316','#ec4899'];
+
+function buildChart(id, type, labels, values, extraOpts={}) {
+  if(chartRegistry[id]) { chartRegistry[id].destroy(); }
+  const canvas = document.getElementById(id);
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const isBar = type === 'bar';
+  const baseColor = extraOpts.baseColor || PALETTE[0];
+  
+  const barColors = isBar 
+    ? values.map((_,i) => PALETTE[i % PALETTE.length])
+    : PALETTE.slice(0, values.length);
+
+  const data = {
+    labels,
+    datasets: [{
+      data: values,
+      backgroundColor: isBar ? barColors.map(c => c + 'cc') : barColors,
+      borderColor: isBar ? barColors : '#00000010',
+      borderWidth: isBar ? 0 : 2,
+      borderRadius: isBar ? 6 : 0,
+      hoverBackgroundColor: isBar ? barColors : barColors.map(c => c + 'dd'),
+    }]
+  };
+
+  const opts = {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: { duration: 700, easing: 'easeInOutQuart' },
+    plugins: {
+      legend: {
+        position: isBar ? 'bottom' : 'right',
+        labels: {
+          color: textColor(),
+          font: { family: 'DM Sans', size: 10 },
+          padding: 10,
+          boxWidth: 10, boxHeight: 10,
+          usePointStyle: true,
+        }
+      },
+      tooltip: {
+        backgroundColor: isDark() ? '#1a2035' : '#fff',
+        titleColor: isDark() ? '#e8eaf0' : '#1a1f35',
+        bodyColor: isDark() ? '#8892a4' : '#4a5270',
+        borderColor: isDark() ? '#2a3450' : '#dde1ee',
+        borderWidth: 1,
+        padding: 10,
+        cornerRadius: 8,
+        titleFont: { family: 'Syne', weight: '700', size: 12 },
+        bodyFont: { family: 'DM Sans', size: 12 },
+        callbacks: {
+          label(ctx){ 
+            const total = ctx.dataset.data.reduce((a,b)=>a+b,0);
+            const pct = total > 0 ? ((ctx.raw/total)*100).toFixed(1) : 0;
+            return ` ${ctx.raw} responses (${pct}%)`;
+          }
+        }
+      }
+    },
+    scales: isBar ? {
+      x: {
+        ticks: { color: textColor(), font: { family:'DM Sans', size:9 } },
+        grid: { color: gridColor() },
+      },
+      y: {
+        ticks: { color: textColor(), font: { family:'DM Sans', size:10 }, stepSize: 1 },
+        grid: { color: gridColor() },
+        beginAtZero: true,
+      }
+    } : {},
+  };
+
+  chartRegistry[id] = new Chart(ctx, { type, data, options: opts });
+}
+
+function regenerateAllCharts(){
+  // trigger regeneration from stored data
+  if(window._lastData) renderCharts(window._lastData);
+}
+
+// ── PARSE FORM ────────────────────────────────────────────
+function v(id){ return parseInt(document.getElementById(id).value) || 0; }
+
+function collectData() {
+  return {
+    // S1
+    tracking_method: { Manual: v('f_tm_manual'), Excel: v('f_tm_excel'), Software: v('f_tm_software'), None: v('f_tm_none') },
+    tracking_frequency: { 'Real-time': v('f_tf_realtime'), Daily: v('f_tf_daily'), Weekly: v('f_tf_weekly'), Manual: v('f_tf_manual') },
+    tracking_accuracy: { High: v('f_ta_high'), Medium: v('f_ta_medium'), Low: v('f_ta_low') },
+    customer_tracking: { Available: v('f_ct_yes'), 'Not Available': v('f_ct_no'), Partial: v('f_ct_partial') },
+    tracking_id: { Yes: v('f_uid_yes'), No: v('f_uid_no'), Partial: v('f_uid_partial') },
+    // S2
+    access_control: { 'Role-based': v('f_ac_role'), 'Password Only': v('f_ac_pass'), 'No Control': v('f_ac_none') },
+    password_mgmt: { Strong: v('f_pm_strong'), Basic: v('f_pm_basic'), None: v('f_pm_none') },
+    encryption: { 'End-to-End': v('f_enc_e2e'), Partial: v('f_enc_partial'), None: v('f_enc_none') },
+    permissions: { Strict: v('f_dp_strict'), Moderate: v('f_dp_moderate'), Open: v('f_dp_open') },
+    backup: { Daily: v('f_bk_daily'), Weekly: v('f_bk_weekly'), 'No Backup': v('f_bk_none') },
+    // S3
+    ontime: { '>90%': v('f_ot_excellent'), '70-90%': v('f_ot_good'), '50-70%': v('f_ot_average'), '<50%': v('f_ot_poor') },
+    delay_recording: { Digital: v('f_dr_digital'), Manual: v('f_dr_manual'), None: v('f_dr_none') },
+    delay_causes: { Traffic: v('f_dc_traffic'), Weather: v('f_dc_weather'), Manpower: v('f_dc_manpower'), 'System Failure': v('f_dc_system') },
+    route_optimization: { 'GPS/AI': v('f_ro_gps'), Manual: v('f_ro_manual'), None: v('f_ro_none') },
+    perf_review: { Monthly: v('f_pr_monthly'), Quarterly: v('f_pr_quarterly'), Annually: v('f_pr_annually'), Never: v('f_pr_never') },
+    // S4
+    billing_method: { Manual: v('f_bm_manual'), Automated: v('f_bm_auto'), Mixed: v('f_bm_mixed') },
+    invoice: { Instant: v('f_ig_instant'), Delayed: v('f_ig_delayed'), 'No System': v('f_ig_none') },
+    billing_error: { Rare: v('f_be_rare'), Occasional: v('f_be_occasional'), Frequent: v('f_be_frequent') },
+    payment_method: { Online: v('f_pay_online'), Cash: v('f_pay_cash'), Mixed: v('f_pay_mixed') },
+    payment_tracking: { Automated: v('f_pt_auto'), Manual: v('f_pt_manual'), None: v('f_pt_none') },
+    // S5
+    record_storage: { Cloud: v('f_rs_cloud'), 'Local Server': v('f_rs_local'), Paper: v('f_rs_paper') },
+    record_update: { 'Real-time': v('f_ru_realtime'), Daily: v('f_ru_daily'), Weekly: v('f_ru_weekly') },
+    record_verify: { Automated: v('f_rv_auto'), Manual: v('f_rv_manual'), None: v('f_rv_none') },
+    duplication: { Rare: v('f_dd_rare'), Frequent: v('f_dd_frequent') },
+    archiving: { Yes: v('f_ra_yes'), No: v('f_ra_no'), Partial: v('f_ra_partial') },
+    // S6
+    lost_shipment: { 'Quick Resolution': v('f_ls_quick'), 'Delayed Resolution': v('f_ls_delayed'), 'No Process': v('f_ls_none') },
+    damage_report: { 'Digital System': v('f_dmg_digital'), 'Manual Form': v('f_dmg_manual'), 'No System': v('f_dmg_none') },
+    complaints: { 'CRM Tool': v('f_comp_crm'), Spreadsheet: v('f_comp_excel'), None: v('f_comp_none') },
+    fraud: { Active: v('f_fraud_active'), Passive: v('f_fraud_passive'), None: v('f_fraud_none') },
+    risk_system: { Formal: v('f_rm_formal'), Informal: v('f_rm_informal'), None: v('f_rm_none') },
+  };
+}
+
+function kv(obj){ return [Object.keys(obj), Object.values(obj)]; }
+
+function renderCharts(d) {
+  window._lastData = d;
+
+  // S1
+  buildChart('c_tracking_method','pie',...kv(d.tracking_method));
+  buildChart('c_tracking_frequency','bar',...kv(d.tracking_frequency));
+  buildChart('c_tracking_accuracy','pie',...kv(d.tracking_accuracy));
+  buildChart('c_customer_tracking','pie',...kv(d.customer_tracking));
+  buildChart('c_tracking_id','bar',...kv(d.tracking_id));
+  // S2
+  buildChart('c_access_control','pie',...kv(d.access_control));
+  buildChart('c_password_mgmt','bar',...kv(d.password_mgmt));
+  buildChart('c_encryption','pie',...kv(d.encryption));
+  buildChart('c_permissions','pie',...kv(d.permissions));
+  buildChart('c_backup','bar',...kv(d.backup));
+  // S3
+  buildChart('c_ontime','bar',...kv(d.ontime));
+  buildChart('c_delay_recording','pie',...kv(d.delay_recording));
+  buildChart('c_delay_causes','bar',...kv(d.delay_causes));
+  buildChart('c_route','pie',...kv(d.route_optimization));
+  buildChart('c_perf_review','bar',...kv(d.perf_review));
+  // S4
+  buildChart('c_billing_method','pie',...kv(d.billing_method));
+  buildChart('c_invoice','bar',...kv(d.invoice));
+  buildChart('c_billing_error','pie',...kv(d.billing_error));
+  buildChart('c_payment_method','pie',...kv(d.payment_method));
+  buildChart('c_payment_tracking','bar',...kv(d.payment_tracking));
+  // S5
+  buildChart('c_record_storage','pie',...kv(d.record_storage));
+  buildChart('c_record_update','bar',...kv(d.record_update));
+  buildChart('c_record_verify','pie',...kv(d.record_verify));
+  buildChart('c_duplication','pie',...kv(d.duplication));
+  buildChart('c_archiving','bar',...kv(d.archiving));
+  // S6
+  buildChart('c_lost_shipment','pie',...kv(d.lost_shipment));
+  buildChart('c_damage_report','bar',...kv(d.damage_report));
+  buildChart('c_complaints','pie',...kv(d.complaints));
+  buildChart('c_fraud','pie',...kv(d.fraud));
+  buildChart('c_risk_system','bar',...kv(d.risk_system));
+
+  updateSummaryCards(d);
+}
+
+function updateSummaryCards(d) {
+  // Total responses (sum of tracking method)
+  const total = Object.values(d.tracking_method).reduce((a,b)=>a+b,0);
+  document.getElementById('sc-total').textContent = total;
+  document.getElementById('prog-total').style.width = Math.min(100, total*3) + '%';
+
+  // Delivery efficiency (% of on-time above 70%)
+  const ot = d.ontime;
+  const otTotal = Object.values(ot).reduce((a,b)=>a+b,0);
+  if(otTotal > 0){
+    const eff = Math.round(((ot['>90%'] + ot['70-90%']) / otTotal)*100);
+    document.getElementById('sc-efficiency').textContent = eff + '%';
+    document.getElementById('prog-efficiency').style.width = eff + '%';
+  }
+
+  // Billing accuracy (% rare errors)
+  const be = d.billing_error;
+  const beTotal = Object.values(be).reduce((a,b)=>a+b,0);
+  if(beTotal > 0){
+    const acc = Math.round((be.Rare / beTotal)*100);
+    document.getElementById('sc-billing').textContent = acc + '%';
+    document.getElementById('prog-billing').style.width = acc + '%';
+  }
+
+  // Risk level (% with no risk system / no fraud monitoring)
+  const riskFactors = [d.risk_system.None, d.fraud.None, d.lost_shipment['No Process']];
+  const riskBase = [
+    Object.values(d.risk_system).reduce((a,b)=>a+b,0),
+    Object.values(d.fraud).reduce((a,b)=>a+b,0),
+    Object.values(d.lost_shipment).reduce((a,b)=>a+b,0),
+  ];
+  const riskTotal = riskBase.reduce((a,b)=>a+b,0);
+  if(riskTotal > 0){
+    const riskPct = Math.round((riskFactors.reduce((a,b)=>a+b,0)/riskTotal)*100);
+    const label = riskPct < 20 ? 'Low' : riskPct < 50 ? 'Medium' : 'High';
+    document.getElementById('sc-risk').textContent = label;
+    document.getElementById('prog-risk').style.width = riskPct + '%';
+  }
+}
+
+function generateDashboard(){
+  const d = collectData();
+  renderCharts(d);
+  closeModal();
+  document.getElementById('overview').scrollIntoView({behavior:'smooth'});
+}
+
+// ── 12-MEMBER SURVEY DATA ─────────────────────────────────
+// Total 12 respondents. Each metric's values sum to 12.
+const TWELVE_MEMBER_DATA = {
+  // S1: Shipment Tracking & Operations
+  f_tm_manual:3,   f_tm_excel:4,    f_tm_software:4, f_tm_none:1,
+  f_tf_realtime:3, f_tf_daily:5,    f_tf_weekly:3,   f_tf_manual:1,
+  f_ta_high:5,     f_ta_medium:5,   f_ta_low:2,
+  f_ct_yes:7,      f_ct_no:2,       f_ct_partial:3,
+  f_uid_yes:6,     f_uid_no:4,      f_uid_partial:2,
+
+  // S2: Data Security & System Control
+  f_ac_role:4,     f_ac_pass:5,     f_ac_none:3,
+  f_pm_strong:3,   f_pm_basic:6,    f_pm_none:3,
+  f_enc_e2e:3,     f_enc_partial:6, f_enc_none:3,
+  f_dp_strict:4,   f_dp_moderate:5, f_dp_open:3,
+  f_bk_daily:5,    f_bk_weekly:4,   f_bk_none:3,
+
+  // S3: Delivery Performance
+  f_ot_excellent:4, f_ot_good:5,    f_ot_average:2,  f_ot_poor:1,
+  f_dr_digital:5,  f_dr_manual:5,   f_dr_none:2,
+  f_dc_traffic:5,  f_dc_weather:3,  f_dc_manpower:3, f_dc_system:1,
+  f_ro_gps:4,      f_ro_manual:6,   f_ro_none:2,
+  f_pr_monthly:3,  f_pr_quarterly:5,f_pr_annually:3, f_pr_never:1,
+
+  // S4: Billing & Payment
+  f_bm_manual:4,   f_bm_auto:5,     f_bm_mixed:3,
+  f_ig_instant:5,  f_ig_delayed:4,  f_ig_none:3,
+  f_be_rare:6,     f_be_occasional:4,f_be_frequent:2,
+  f_pay_online:5,  f_pay_cash:4,    f_pay_mixed:3,
+  f_pt_auto:5,     f_pt_manual:5,   f_pt_none:2,
+
+  // S5: Records & Documentation
+  f_rs_cloud:5,    f_rs_local:4,    f_rs_paper:3,
+  f_ru_realtime:4, f_ru_daily:5,    f_ru_weekly:3,
+  f_rv_auto:4,     f_rv_manual:6,   f_rv_none:2,
+  f_dd_rare:8,     f_dd_frequent:4,
+  f_ra_yes:6,      f_ra_no:3,       f_ra_partial:3,
+
+  // S6: Risk & Issue Management
+  f_ls_quick:5,    f_ls_delayed:5,  f_ls_none:2,
+  f_dmg_digital:4, f_dmg_manual:6,  f_dmg_none:2,
+  f_comp_crm:4,    f_comp_excel:5,  f_comp_none:3,
+  f_fraud_active:4,f_fraud_passive:5,f_fraud_none:3,
+  f_rm_formal:4,   f_rm_informal:5, f_rm_none:3,
+};
+
+function loadSampleData(){
+  Object.entries(TWELVE_MEMBER_DATA).forEach(([k,val]) => {
+    const el = document.getElementById(k);
+    if(el) el.value = val;
+  });
+}
+
+// ── AUTO-LOAD ON START ────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  // Fill form fields
+  Object.entries(TWELVE_MEMBER_DATA).forEach(([k,val]) => {
+    const el = document.getElementById(k);
+    if(el) el.value = val;
+  });
+  // Build data object directly from the constant (not from form)
+  // so charts render even before user touches the form
+  const d = {
+    tracking_method:   { Manual: TWELVE_MEMBER_DATA.f_tm_manual,   Excel: TWELVE_MEMBER_DATA.f_tm_excel,    Software: TWELVE_MEMBER_DATA.f_tm_software, None: TWELVE_MEMBER_DATA.f_tm_none },
+    tracking_frequency:{ 'Real-time': TWELVE_MEMBER_DATA.f_tf_realtime, Daily: TWELVE_MEMBER_DATA.f_tf_daily, Weekly: TWELVE_MEMBER_DATA.f_tf_weekly, Manual: TWELVE_MEMBER_DATA.f_tf_manual },
+    tracking_accuracy: { High: TWELVE_MEMBER_DATA.f_ta_high, Medium: TWELVE_MEMBER_DATA.f_ta_medium, Low: TWELVE_MEMBER_DATA.f_ta_low },
+    customer_tracking: { Available: TWELVE_MEMBER_DATA.f_ct_yes, 'Not Available': TWELVE_MEMBER_DATA.f_ct_no, Partial: TWELVE_MEMBER_DATA.f_ct_partial },
+    tracking_id:       { Yes: TWELVE_MEMBER_DATA.f_uid_yes, No: TWELVE_MEMBER_DATA.f_uid_no, Partial: TWELVE_MEMBER_DATA.f_uid_partial },
+    access_control:    { 'Role-based': TWELVE_MEMBER_DATA.f_ac_role, 'Password Only': TWELVE_MEMBER_DATA.f_ac_pass, 'No Control': TWELVE_MEMBER_DATA.f_ac_none },
+    password_mgmt:     { Strong: TWELVE_MEMBER_DATA.f_pm_strong, Basic: TWELVE_MEMBER_DATA.f_pm_basic, None: TWELVE_MEMBER_DATA.f_pm_none },
+    encryption:        { 'End-to-End': TWELVE_MEMBER_DATA.f_enc_e2e, Partial: TWELVE_MEMBER_DATA.f_enc_partial, None: TWELVE_MEMBER_DATA.f_enc_none },
+    permissions:       { Strict: TWELVE_MEMBER_DATA.f_dp_strict, Moderate: TWELVE_MEMBER_DATA.f_dp_moderate, Open: TWELVE_MEMBER_DATA.f_dp_open },
+    backup:            { Daily: TWELVE_MEMBER_DATA.f_bk_daily, Weekly: TWELVE_MEMBER_DATA.f_bk_weekly, 'No Backup': TWELVE_MEMBER_DATA.f_bk_none },
+    ontime:            { '>90%': TWELVE_MEMBER_DATA.f_ot_excellent, '70-90%': TWELVE_MEMBER_DATA.f_ot_good, '50-70%': TWELVE_MEMBER_DATA.f_ot_average, '<50%': TWELVE_MEMBER_DATA.f_ot_poor },
+    delay_recording:   { Digital: TWELVE_MEMBER_DATA.f_dr_digital, Manual: TWELVE_MEMBER_DATA.f_dr_manual, None: TWELVE_MEMBER_DATA.f_dr_none },
+    delay_causes:      { Traffic: TWELVE_MEMBER_DATA.f_dc_traffic, Weather: TWELVE_MEMBER_DATA.f_dc_weather, Manpower: TWELVE_MEMBER_DATA.f_dc_manpower, 'System Failure': TWELVE_MEMBER_DATA.f_dc_system },
+    route_optimization:{ 'GPS/AI': TWELVE_MEMBER_DATA.f_ro_gps, Manual: TWELVE_MEMBER_DATA.f_ro_manual, None: TWELVE_MEMBER_DATA.f_ro_none },
+    perf_review:       { Monthly: TWELVE_MEMBER_DATA.f_pr_monthly, Quarterly: TWELVE_MEMBER_DATA.f_pr_quarterly, Annually: TWELVE_MEMBER_DATA.f_pr_annually, Never: TWELVE_MEMBER_DATA.f_pr_never },
+    billing_method:    { Manual: TWELVE_MEMBER_DATA.f_bm_manual, Automated: TWELVE_MEMBER_DATA.f_bm_auto, Mixed: TWELVE_MEMBER_DATA.f_bm_mixed },
+    invoice:           { Instant: TWELVE_MEMBER_DATA.f_ig_instant, Delayed: TWELVE_MEMBER_DATA.f_ig_delayed, 'No System': TWELVE_MEMBER_DATA.f_ig_none },
+    billing_error:     { Rare: TWELVE_MEMBER_DATA.f_be_rare, Occasional: TWELVE_MEMBER_DATA.f_be_occasional, Frequent: TWELVE_MEMBER_DATA.f_be_frequent },
+    payment_method:    { Online: TWELVE_MEMBER_DATA.f_pay_online, Cash: TWELVE_MEMBER_DATA.f_pay_cash, Mixed: TWELVE_MEMBER_DATA.f_pay_mixed },
+    payment_tracking:  { Automated: TWELVE_MEMBER_DATA.f_pt_auto, Manual: TWELVE_MEMBER_DATA.f_pt_manual, None: TWELVE_MEMBER_DATA.f_pt_none },
+    record_storage:    { Cloud: TWELVE_MEMBER_DATA.f_rs_cloud, 'Local Server': TWELVE_MEMBER_DATA.f_rs_local, Paper: TWELVE_MEMBER_DATA.f_rs_paper },
+    record_update:     { 'Real-time': TWELVE_MEMBER_DATA.f_ru_realtime, Daily: TWELVE_MEMBER_DATA.f_ru_daily, Weekly: TWELVE_MEMBER_DATA.f_ru_weekly },
+    record_verify:     { Automated: TWELVE_MEMBER_DATA.f_rv_auto, Manual: TWELVE_MEMBER_DATA.f_rv_manual, None: TWELVE_MEMBER_DATA.f_rv_none },
+    duplication:       { Rare: TWELVE_MEMBER_DATA.f_dd_rare, Frequent: TWELVE_MEMBER_DATA.f_dd_frequent },
+    archiving:         { Yes: TWELVE_MEMBER_DATA.f_ra_yes, No: TWELVE_MEMBER_DATA.f_ra_no, Partial: TWELVE_MEMBER_DATA.f_ra_partial },
+    lost_shipment:     { 'Quick Resolution': TWELVE_MEMBER_DATA.f_ls_quick, 'Delayed Resolution': TWELVE_MEMBER_DATA.f_ls_delayed, 'No Process': TWELVE_MEMBER_DATA.f_ls_none },
+    damage_report:     { 'Digital System': TWELVE_MEMBER_DATA.f_dmg_digital, 'Manual Form': TWELVE_MEMBER_DATA.f_dmg_manual, 'No System': TWELVE_MEMBER_DATA.f_dmg_none },
+    complaints:        { 'CRM Tool': TWELVE_MEMBER_DATA.f_comp_crm, Spreadsheet: TWELVE_MEMBER_DATA.f_comp_excel, None: TWELVE_MEMBER_DATA.f_comp_none },
+    fraud:             { Active: TWELVE_MEMBER_DATA.f_fraud_active, Passive: TWELVE_MEMBER_DATA.f_fraud_passive, None: TWELVE_MEMBER_DATA.f_fraud_none },
+    risk_system:       { Formal: TWELVE_MEMBER_DATA.f_rm_formal, Informal: TWELVE_MEMBER_DATA.f_rm_informal, None: TWELVE_MEMBER_DATA.f_rm_none },
+  };
+  renderCharts(d);
+});
+
+// ── EXPORT ─────────────────────────────────────────────────
+function exportData(){
+  if(!window._lastData){ alert('Please generate the dashboard first.'); return; }
+  const blob = new Blob([JSON.stringify(window._lastData, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'courier_audit_data.json';
+  a.click();
+}
+</script>
+</body>
+</html>
