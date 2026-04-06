@@ -98,25 +98,3 @@ Click **Export JSON** in the sidebar to download your data as a `.json` file.
 | Cannot click Enter Data | Use Chrome, Edge, or Firefox (not IE) |
 | Files not linking | Ensure all 3 HTML files are in the same folder |
 
----
-
-## Default Credentials
-
-```
-Username: admin
-Password: courier@2025
-```
-
----
-
-## Contact
-
-- **Email:** info@yourcompany.com | support@yourcompany.com
-- **Phone:** +91-XXXXXXXXXX
-- **Website:** https://yourcompany.com
-- **Location:** Your City, India
-
----
-
-© 2025 CourierAudit Pro. All rights reserved.
-Built for Courier & Delivery Service Audit Visualization.
